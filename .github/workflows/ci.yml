@@ -1,0 +1,17 @@
+﻿name: CI DevOps
+
+on: [push]
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+
+      - name: Afficher un message
+        run: echo "Bonjour depuis GitHub Actions"
+
+      - name: Verifier README
+        run: test -f README.md
